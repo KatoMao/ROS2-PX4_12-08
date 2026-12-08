@@ -1,0 +1,38 @@
+【実験環境】
+・実機（Pixhawk 6x）
+- PX4 v1.18.0
+    - 内蔵client v2.4.0
+
+・コンパニオンコンピュータ（Ubuntu 22.04 LTS）
+- Agent v2.4.2
+- ROS2 Humble
+    - Fast DDS 2.6.12
+
+
+
+１．ROS2 Humbleのインストール
+公式インストールガイド（https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html）に記載の手順でROS2 Humbleをインストール
+
+２．WSL2へFTDIを接続
+コマンドプロンプトを管理者として実行し、usbipdコマンドによりFTDIのバインド（"usbipd bind --busid {BUSID}"）とアタッチ（"usbipd attach --wsl --busid {BUSID}"）を行う
+Ubuntuから"ls /dev/ttyUSB*"を実行して接続されたFTDIを確認（例：/dev/ttyUSB0）
+
+３．PX4をPixhawkにアップロード
+PX4のホームディレクトリ（~/PX4-Autopilot）の1つ上のディレクトリで"bash ./PX4-Autopilot/Tools/setup/ubuntu.sh"を実行
+PX4のホームディレクトリで"make px4_fmu-v6x_default"を実行してビルド
+"python3 Tools/px4_uploader.py --port /dev/ttyUSB0 build/px4_fmu-v6x_default/px4_fmu-v6x_default.px4"を実行してPixhawkにPX4をアップロード（"/dev/ttyUSB0"には１．で確認したFTDI名を入れる）
+その後Pixhawkを再起動することでPX4が起動する
+
+４．Agentを起動
+Agentのbuildディレクトリ（~/Micro-XRCE-DDS-Agent/build）で"cmake --build . -j4"を実行してビルド
+"sudo ./MicroXRCEAgent serial --dev /dev/ttyUSB0 -b 921600"を実行してAgentを起動
+FTDIで接続したPixhawk上のClientと自動で接続される
+
+５．ROS2ノードを起動
+ROS2ワークスペースのホームディレクトリ（~/ws_sensor_combined）で"source /opt/ros/humble/setup.bash"、"colcon build"、"source install/local_setup.bash"の順に実行
+その後、"ros2 run timesync_checker subscriber_timesync_check"を実行
+AgentとClientが接続されていれば、TimesyncStatusの内容が1秒間隔でターミナルに表示される
+TimesyncStatusの内容はテキストファイル"pixhawk_timesync_check.txt"としてカレントディレクトリに出力される
+
+また、"ros2 run latency_test publisher"を実行することで通信遅延の測定を行う
+測定結果はテキストファイル"pixhawk_latency_check.txt"としてカレントディレクトリに出力される
