@@ -1,0 +1,6 @@
+
+menuconfig EXAMPLES_HRT_CLOCK_TEST
+    bool "hrt_clock_test"
+    default n
+    ---help---
+        Enable HRT clock measurement module

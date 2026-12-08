@@ -1,0 +1,27 @@
+uint64 timestamp
+uint64 sequence
+uint64 ros_send_time
+uint64 ros_receive_time
+uint64 px4_receive_time
+uint64 px4_publish_time
+uint64 agent_time_receive
+uint64 agent_time_publish
+uint64 agent_time_reply_receive
+uint64 agent_time_reply_publish
+uint64 client_time_receive
+uint64 client_time_publish
+uint64 client_time_reply_receive
+uint64 client_time_reply_publish
+int64 estimated_offset_in_px4_receive
+int64 estimated_offset_in_px4_publish
+int64 estimated_offset_in_client_receive
+int64 estimated_offset_in_client_publish
+int64 estimated_offset_in_client_reply_receive
+int64 estimated_offset_in_client_reply_publish
+uint64 timesync_timestamp_receive
+uint64 timesync_timestamp_publish
+
+int64 observed_offset_in_client_receive
+uint64 deviation_in_client_receive
+uint64 round_trip_time_in_client_receive
+uint64 sequence_in_client_receive
