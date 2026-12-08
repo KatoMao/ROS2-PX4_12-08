@@ -1,0 +1,28 @@
+
+# ROS 2 build directories
+/build/
+/install/
+/log/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# C/C++ build files
+*.o
+*.a
+*.so
+*.so.*
+
+# IDE settings
+.vscode/
+.idea/
+
+# Temporary files
+*.log
+*.tmp
+
+# ROS 2 bag files
+*.db3
+*.mcap
+

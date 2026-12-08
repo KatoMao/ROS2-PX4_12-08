@@ -1,0 +1,15 @@
+uint64 timestamp
+uint64 ros_send_time
+uint64 agent_time_receive
+uint64 agent_time_publish
+uint64 client_time_receive
+uint64 client_time_publish
+int64 estimated_offset_in_client_receive
+int64 estimated_offset_in_client_publish
+uint64 timesync_timestamp_receive
+uint64 timesync_timestamp_publish
+
+int64 observed_offset_in_client_receive
+uint64 deviation_in_client_receive
+uint64 round_trip_time_in_client_receive
+uint64 sequence_in_client_receive
